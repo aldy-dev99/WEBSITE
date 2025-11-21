@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions Corporate - NURUYA CONGO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+        .playfair { font-family: 'Playfair Display', serif; }
+        .subtitle-regular { font-family: 'Inter', sans-serif; font-weight: 400; }
+        .title-light { font-family: 'Inter', sans-serif; font-weight: 300; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <img src="LOGO_NURUYA.jpg" alt="NURUYA CONGO" class="h-10 w-auto">
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html#home" class="text-gray-700 hover:text-[#D4AF37]">Accueil</a>
+                    <a href="index.html#services" class="text-[#D4AF37] font-medium">Services</a>
+                    <a href="index.html#about" class="text-gray-700 hover:text-[#D4AF37]">À propos</a>
+                    <a href="index.html#contact" class="text-gray-700 hover:text-[#D4AF37]">Contact</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-700 hover:text-cyan-600 focus:outline-none">
+                    <i id="menu-icon" class="fas fa-bars text-2xl"></i>
+                    <i id="close-icon" class="fas fa-times text-2xl hidden"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <a href="index.html#home" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50 rounded-md">Accueil</a>
+                    <a href="index.html#services" class="block px-3 py-2 text-[#D4AF37] font-medium hover:bg-gray-50 rounded-md">Services</a>
+                    <a href="index.html#about" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50 rounded-md">À propos</a>
+                    <a href="index.html#contact" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50 rounded-md">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="pt-24 pb-16 bg-[#02101F] text-white">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-6 playfair">Solutions Corporate</h1>
+                <p class="text-xl text-white max-w-3xl mx-auto opacity-90 subtitle-regular">
+                    Communication d'entreprise innovante avec des solutions aériennes qui renforcent votre image de marque et votre message institutionnel
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Details -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <!-- Solutions principales -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center playfair">Nos Solutions Corporate</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Lancement de produit -->
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-rocket text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 subtitle-regular">Lancement de Produit</h3>
+                        </div>
+                        <p class="text-gray-700 mb-6 subtitle-regular">
+                            Faites de votre lancement un événement mémorable avec des drones qui présentent votre produit dans le ciel. Idéal pour :
+                        </p>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-blue-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Révélation spectaculaire du nouveau produit</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-blue-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Formation du logo 3D en plein vol</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-blue-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Messages clés illuminés dans le ciel</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-blue-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Couverture médiatique garantie</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Message institutionnel -->
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-building text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 subtitle-regular">Message Institutionnel</h3>
+                        </div>
+                        <p class="text-gray-700 mb-6 subtitle-regular">
+                            Communiquez vos valeurs et votre vision avec une technologie qui reflète votre innovation :
+                        </p>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Présentation de vision d'entreprise</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Célébration d'anniversaires et jalons</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Communication de résultats financiers</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Assemblées générales mémorables</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Communication ministérielle -->
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-landmark text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 subtitle-regular">Communication Ministérielle</h3>
+                        </div>
+                        <p class="text-gray-700 mb-6 subtitle-regular">
+                            Solutions adaptées aux institutions gouvernementales pour une communication moderne et efficace :
+                        </p>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-purple-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Campagnes de sensibilisation publique</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-purple-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Célébrations nationales</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-purple-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Lancement de programmes publics</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-purple-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Visites officielles et diplomatie</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Branding de marque -->
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-lg p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-amber-600 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-crown text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 subtitle-regular">Branding de Marque</h3>
+                        </div>
+                        <p class="text-gray-700 mb-6 subtitle-regular">
+                            Renforcez votre identité visuelle avec des expériences qui marquent les esprits :
+                        </p>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-amber-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Repositionnement de marque spectaculaire</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-amber-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Activation de marque événementielle</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-amber-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Partenariats et collaborations</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-amber-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Expériences client immersives</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avantages compétitifs -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center playfair">Avantages Compétitifs</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-trophy text-white text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3 subtitle-regular">Exclusivité Technologique</h3>
+                        <p class="text-gray-600 subtitle-regular">Soyez parmi les premières entreprises en RD Congo à utiliser cette technologie innovante</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chart-line text-white text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3 subtitle-regular">ROI Mesurable</h3>
+                        <p class="text-gray-600 subtitle-regular">Suivi précis de l'impact de vos campagnes avec analytics et reporting détaillé</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-globe text-white text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3 subtitle-regular">Portée Média</h3>
+                        <p class="text-gray-600 subtitle-regular">Couverture presse et virale garantie sur les réseaux sociaux</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cas clients -->
+            <div class="bg-gray-50 rounded-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center playfair">Cas d'Usage Réussis</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-university text-blue-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 subtitle-regular">Banque Commerciale</h3>
+                        </div>
+                        <p class="text-gray-600 subtitle-regular mb-3">Lancement d'une nouvelle application mobile avec formation du logo au-dessus de Kinshasa</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-chart-bar mr-2"></i>
+                            <span>+150% de téléchargements en 48h</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-mobile-alt text-green-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 subtitle-regular">Opérateur Télécom</h3>
+                        </div>
+                        <p class="text-gray-600 subtitle-regular mb-3">Célébration de 10 millions d'abonnés avec show de drones synchronisés</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-users mr-2"></i>
+                            <span>500 000 spectateurs en direct</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-landmark text-purple-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 subtitle-regular">Ministère du Tourisme</h3>
+                        </div>
+                        <p class="text-gray-600 subtitle-regular mb-3">Promotion touristique avec mapping lumineux sur monuments historiques</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-globe mr-2"></i>
+                            <span>Couverture internationale CNN</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-car text-amber-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 subtitle-regular">Constructeur Automobile</h3>
+                        </div>
+                        <p class="text-gray-600 subtitle-regular mb-3">Lancement nouveau modèle avec drones formant la voiture en 3D</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-star mr-2"></i>
+                            <span>2 millions de vues YouTube</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-[#02101F]">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-white mb-4 playfair">Prêt à transformer votre communication corporate ?</h2>
+            <p class="text-xl text-green-100 mb-8 subtitle-regular">Discutons de votre projet personnalisé</p>
+            <a href="#contact" class="inline-block bg-[#D4AF37] text-white font-medium py-3 px-6 rounded-lg hover:bg-gray-100 transition duration-300">
+                Contacter un expert
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8 text-center">
+            <p>&copy; 2024 NURUYA CONGO. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+            
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                const mobileMenu = document.getElementById('mobile-menu');
+                const menuIcon = document.getElementById('menu-icon');
+                const closeIcon = document.getElementById('close-icon');
+                
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuraya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Gestion de l'écran de chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            
+            // Afficher immédiatement l'écran de chargement avec fondu
+            loadingScreen.classList.add('active');
+            
+            // Masquer l'écran de chargement après 3 secondes
+            setTimeout(() => {
+                loadingScreen.classList.remove('active');
+                
+                // Supprimer complètement l'élément après la transition
+                setTimeout(() => {
+                    loadingScreen.remove();
+                }, 1000);
+            }, 3000);
+        });
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&family=Montserrat:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            overflow-x: hidden;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .playfair {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 100;
+        }
+        .title-light {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 200;
+        }
+        .subtitle-regular {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+        .hero-image {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(2,16,31,0.9) 50%, rgba(2,16,31,0.85) 100%), url('LOGO_NURUYA.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* Effet de verre (glassmorphisme) */
+        .glass-card {
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+            background-color: rgba(2, 16, 31, 0.25);
+        }
+        
+        .glass-card:hover {
+            background-color: rgba(2, 16, 31, 0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Styles pour l'écran de chargement */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #02101F;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+        }
+        
+        .loading-screen.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .loading-logo {
+            max-width: 80%;
+            max-height: 80vh;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Écran de chargement -->
+    <div class="loading-screen" id="loadingScreen">
+        <img src="LOGO_NURUYA.jpg" alt="NURUYA CONGO" class="loading-logo">
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full z-10 overflow-x-hidden">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <div class="flex flex-col items-center">
+                        <span class="text-xl font-bold text-[#D4AF37] title-light leading-tight">NURUYA</span>
+                        <span class="text-sm text-[#000] title-dark leading-tight">CONGO</span>
+                    </div>
+                </div>
+                <div class="hidden xl:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="#home" class="text-gray-700 hover:text-[#D4AF37] px-3 py-2 text-sm font-medium">Accueil</a>
+                        <a href="#presentation" class="text-gray-700 hover:text-[#D4AF37] px-3 py-2 text-sm font-medium">Présentation</a>
+                        <a href="#about" class="text-gray-700 hover:text-[#D4AF37] px-3 py-2 text-sm font-medium">À propos</a>
+                        <a href="#services" class="text-gray-700 hover:text-[#D4AF37] px-3 py-2 text-sm font-medium">Services</a>
+                        <a href="#partnerships" class="text-gray-700 hover:text-[#D4AF37] px-3 py-2 text-sm font-medium">Partenariats</a>
+                        <a href="#media" class="text-gray-700 hover:text-[#D4AF37] px-3 py-2 text-sm font-medium">Médias</a>
+                        <a href="#blog" class="text-gray-700 hover:text-[#D4AF37] px-3 py-2 text-sm font-medium">Blog</a>
+                        <a href="#contact" class="text-gray-700 hover:text-[#D4AF37] px-3 py-2 text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="hidden xl:flex items-center space-x-4">
+                    <button class="p-1 rounded-full text-gray-700 hover:text-[#D4AF37] focus:outline-none">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                    <button class="p-1 rounded-full text-gray-700 hover:text-[#D4AF37] focus:outline-none" onclick="toggleLoginModal()">
+                        <i class="fas fa-user text-xl"></i>
+                    </button>
+                    <button class="p-1 rounded-full text-gray-700 hover:text-[#D4AF37] focus:outline-none relative">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-[#02101F] text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+                <!-- Mobile Icons -->
+                <div class="flex xl:hidden items-center space-x-2">
+                    <button class="p-1 rounded-full text-gray-700 hover:text-[#D4AF37] focus:outline-none">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    <button class="p-1 rounded-full text-gray-700 hover:text-[#D4AF37] focus:outline-none relative">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                        <span class="absolute -top-1 -right-1 bg-[#02101F] text-white text-xs rounded-full h-4 w-4 flex items-center justify-center text-[10px]">0</span>
+                    </button>
+                    <button class="p-1 rounded-full text-gray-700 hover:text-[#D4AF37] focus:outline-none" onclick="toggleLoginModal()">
+                        <i class="fas fa-user text-lg"></i>
+                    </button>
+                    
+                    <button type="button" id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-[#D4AF37] hover:bg-gray-100 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <div class="flex justify-between items-center px-3 py-2 border-b border-gray-200">
+                    <span class="text-lg font-semibold text-gray-900">Menu</span>
+                    <button type="button" id="mobile-menu-close" class="p-1 rounded-md text-gray-700 hover:text-[#D4AF37] hover:bg-gray-100 focus:outline-none">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <a href="#home" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50">Accueil</a>
+                <a href="#services" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50">Services</a>
+                <a href="#about" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50">À propos</a>
+                <a href="#presentation" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50">Présentation</a>
+                <a href="#partnerships" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50">Partenariats</a>
+                <a href="#media" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50">Médias</a>
+                <a href="#blog" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50">Blog</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative">
+        <!-- Slider Container -->
+        <div class="hero-slider relative overflow-hidden min-h-[calc(100vh-4rem)] lg:min-h-[calc(100vh-4rem)]">
+            <!-- Slide 1 -->
+            <div class="hero-slide absolute inset-0 flex items-center transition-opacity duration-1000 opacity-0">
+                <div class="hero-image w-full h-full flex items-center">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+                        <div class="w-full grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-12 py-12 md:py-16 lg:py-20">
+                            <!-- Texte à gauche -->
+                            <div class="text-white px-4 sm:px-6 text-center lg:text-left">
+                                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-5 title-light">NURUYA CONGO, La Lumière qui Réinvente la Publicité Aérienne</h1>
+                                <p class="text-base sm:text-lg mb-6 sm:mb-8 max-w-2xl mx-auto lg:mx-0 text-center lg:text-left subtitle-regular">Nous transformons le ciel congolais en un espace publicitaire moderne grâce à la technologie LED volante, aux drones lumineux et aux expériences visuelles haut de gamme. Une innovation 100% congolaise, conçue pour les marques ambitieuses.</p>
+                                <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8 justify-center lg:justify-start">
+                                    <a href="#contact" class="bg-[#02101F] hover:bg-[#1a2a3a] text-white font-medium py-3 px-6 sm:px-8 rounded-lg inline-block transition duration-300 text-center">
+                                        Réserver une démonstration
+                                    </a>
+                                    <a href="#contact" class="border-2 border-white text-white hover:bg-white hover:text-[#02101F] font-medium py-3 px-6 sm:px-8 rounded-full inline-block transition duration-300 text-center">
+                                        Prendre contact
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- Image à droite -->
+                            <div class="hidden lg:flex justify-center items-center">
+                                <img src="CONGO_SHOW_DRONE.png" 
+                                     alt="NURUYA CONGO - Innovation Technologique" 
+                                     class="shadow-2xl max-h-[60vh] w-auto object-contain">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="hero-slide absolute inset-0 flex items-center transition-opacity duration-1000 opacity-0">
+                <div class="hero-image w-full h-full flex items-center">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+                        <div class="w-full grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-12 py-12 md:py-16 lg:py-20">
+                            <!-- Texte à gauche -->
+                            <div class="text-white px-4 sm:px-6 text-center lg:text-left">
+                                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-5 title-light">Nous créons des ponts entre vision et impact.</h1>
+                                <p class="text-base sm:text-lg mb-6 sm:mb-8 max-w-2xl mx-auto lg:mx-0 text-center lg:text-left subtitle-regular">Nous accompagnons les acteurs congolais dans la réussite de leurs projets, de leur stratégie à l'innovation à leur impact social.</p>
+                                <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8 justify-center lg:justify-start">
+                                    <a href="#services" class="bg-[#D4AF37] hover:bg-[#c19b2e] text-white font-medium py-3 px-6 sm:px-8 rounded-lg inline-block transition duration-300">
+                                        Découvrir nos services
+                                    </a>
+                                    <a href="#contact" class="border-2 border-[#D4AF37] text-white hover:bg-[#D4AF37] hover:text-white font-medium py-3 px-6 sm:px-8 rounded-full inline-block transition duration-300">
+                                        Nous contacter
+                                    </a>
+                                    <a href="#about" class="border-2 border-[#D4AF37] text-white hover:bg-[#D4AF37] hover:text-white font-medium py-3 px-6 sm:px-8 rounded-full inline-block transition duration-300">
+                                        Rejoindre le mouvement
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- Image à droite -->
+                            <div class="hidden lg:flex justify-center items-center">
+                                <img src="CONGO_EVENEMENT.jpg" 
+                                     alt="NURUYA CONGO - Innovation Technologique" 
+                                     class="shadow-2xl max-h-[60vh] w-auto object-contain">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slider Navigation -->
+            <div class="absolute bottom-2 sm:bottom-4 md:bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2 sm:space-x-3 md:space-x-4 z-10 px-2 sm:px-4">
+                <button class="slider-dot w-1.5 h-1.5 sm:w-2 sm:h-2 md:w-3 md:h-3 bg-[#D4AF37] rounded-full transition-all duration-300" data-slide="0"></button>
+                <button class="slider-dot w-1.5 h-1.5 sm:w-2 sm:h-2 md:w-3 md:h-3 bg-gray-400 rounded-full transition-all duration-300" data-slide="1"></button>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Qui sommes-nous -->
+    <section id="presentation" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4 playfair">Qui sommes-nous ?</h2>
+                <div class="w-20 h-1 bg-[#D4AF37] mx-auto mb-6"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                        <span class="font-semibold">NURUYA CONGO</span> est une entreprise technologique spécialisée dans la publicité aérienne, les drones publicitaires, les écrans LED volants et la création visuelle haut de gamme. Fondée par Esther Mutangala, la marque incarne une nouvelle génération d'innovation congolaise : moderne, élégante, ambitieuse.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Nous offrons des solutions lumineuses pour les entreprises, les artistes, les événements, les institutions et les marques souhaitant se démarquer avec puissance.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- À propos -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4 playfair">À propos de Nuruya</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Nuruya Congo, entreprise congolaise d'innovation visuelle et publicité aérienne</p>
+                <div class="w-20 h-1 bg-[#D4AF37] mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-8">
+                <div>
+                    <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                        NURUYA CONGO est née d'une vision claire : amener le Congo dans une nouvelle ère de créativité technologique. À travers nos drones publicitaires, nos écrans LED volants et nos solutions visuelles, nous créons un langage lumineux unique.
+                        Fondée par Esther Mutangala, la mission de l'entreprise est d'inspirer la jeunesse, d'élever la communication locale et d'introduire sur le marché congolais une innovation rarement vue en Afrique.
+                    </p>
+                    
+                    <!-- Nos Engagements -->
+                    <div class="mt-6 mb-6">
+                        <h4 class="text-xl font-semibold text-gray-900 mb-4 subtitle-regular">Nos engagements :</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-[#D4AF37] mt-1 mr-3 flex-shrink-0"></i>
+                                <span class="text-gray-700">Promouvoir la technologie locale</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-[#D4AF37] mt-1 mr-3 flex-shrink-0"></i>
+                                <span class="text-gray-700">Former des jeunes pilotes de drone</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-[#D4AF37] mt-1 mr-3 flex-shrink-0"></i>
+                                <span class="text-gray-700">Offrir aux entreprises congolaises un avantage compétitif inédit</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-[#D4AF37] mt-1 mr-3 flex-shrink-0"></i>
+                                <span class="text-gray-700">Créer une identité visuelle congolaise de classe mondiale</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Statistiques -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-[#D4AF37] mb-2">150+</div>
+                            <div class="text-sm text-gray-600">Projets réalisés</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-[#02101F] mb-2">50+</div>
+                            <div class="text-sm text-gray-600">Drones opérationnels</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-[#D4AF37] mb-2">200m²</div>
+                            <div class="text-sm text-gray-600">Écrans LED</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-[#02101F] mb-2">100%</div>
+                            <div class="text-sm text-gray-600">Satisfaction client</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image visuelle -->
+                <div class="relative">
+                    <div class="rounded-2xl overflow-hidden">
+                        <img src="qui sommes nous.jpg" alt="Équipe NURUYA" class="w-full h-auto object-cover rounded-2xl shadow-lg">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vision et Mission -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <div class="bg-white rounded-xl shadow-lg p-8 border-l-4 border-[#D4AF37]">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-eye text-[#D4AF37] text-2xl mr-3"></i>
+                        <h3 class="text-xl font-semibold text-gray-900 subtitle-regular">Vision</h3>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">
+                        Construire un Congo où la lumière de la technologie inspire la jeunesse et propulse la créativité africaine au niveau mondial.<br><em class="text-[#D4AF37] font-medium subtitle-regular">Shine bright. Lead bold.</em></p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8 border-l-4 border-[#02101F]">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-bullseye text-[#02101F] text-2xl mr-3"></i>
+                        <h3 class="text-xl font-semibold text-gray-900 subtitle-regular">Mission</h3>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">
+                        Mettre la technologie, la communication visuelle et les innovations aériennes - drones, écrans LED, tapis lumineux — au service du développement économique et culturel du Congo. Créer des plateformes visuelles qui connectent les marques, les villes et les communautés.<br><em class="text-[#02101F] font-medium subtitle-regular">Impact over noise.</em></p>
+                </div>
+            </div>
+
+            <!-- Espace avant la section Nos Valeurs -->
+            <div class="h-16 bg-gray-50 w-full"></div>
+            
+            <!-- Nos Valeurs -->
+            <section id="valeurs" class="py-16 bg-white w-full">
+                <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4 playfair">Nos Valeurs</h2>
+                        <p class="text-gray-700 mt-4 max-w-3xl mx-auto subtitle-regular">Nos valeurs fondamentales guident chacune de nos actions et décisions, façonnant notre identité et notre engagement envers l'excellence.</p>
+                        <div class="w-20 h-1 bg-[#D4AF37] mx-auto"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Valeur 1 -->
+                        <div class="bg-white rounded-2xl shadow-xl overflow-hidden group transition-all duration-500 hover:shadow-2xl">
+                            <div class="h-48 overflow-hidden">
+                                <img src="INNOVATION.jpg" alt="Innovation" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            </div>
+                            <div class="p-8">
+                                <h3 class="text-2xl font-bold mb-4 text-gray-900 playfair">Innovation</h3>
+                                <p class="text-gray-600 mb-6 subtitle-regular">Nous repoussons constamment les limites de la créativité pour offrir des solutions uniques et avant-gardistes qui transforment les idées en réalité.</p>
+                                <div class="w-12 h-1 bg-[#D4AF37] mb-4"></div>
+                            </div>
+                        </div>
+
+                        <!-- Valeur 2 -->
+                        <div class="bg-white rounded-2xl shadow-xl overflow-hidden group transition-all duration-500 hover:shadow-2xl">
+                            <div class="h-48 overflow-hidden">
+                                <img src="collaborations.jpg" alt="Collaboration" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            </div>
+                            <div class="p-8">
+                                <h3 class="text-2xl font-bold mb-4 text-gray-900 playfair">Collaboration</h3>
+                                <p class="text-gray-600 mb-6 subtitle-regular">Nous croyons en la force du travail d'équipe et des partenariats stratégiques pour atteindre des résultats exceptionnels et créer un impact durable.</p>
+                                <div class="w-12 h-1 bg-[#D4AF37] mb-4"></div>
+                            </div>
+                        </div>
+
+                        <!-- Valeur 3 -->
+                        <div class="bg-white rounded-2xl shadow-xl overflow-hidden group transition-all duration-500 hover:shadow-2xl">
+                            <div class="h-48 overflow-hidden">
+                                <img src="CONGO_NURUYA_IMAGE_HERO2.png" alt="Durabilité" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            </div>
+                            <div class="p-8">
+                                <h3 class="text-2xl font-bold mb-4 text-gray-900 playfair">Durabilité</h3>
+                                <p class="text-gray-600 mb-6 subtitle-regular">Nous nous engageons à créer un impact social positif tout en préservant l'environnement et en soutenant les communautés locales.</p>
+                                <div class="w-12 h-1 bg-[#D4AF37] mb-4"></div>
+                            </div>
+                        </div>
+
+                        <!-- Valeur 4 - Excellence -->
+                        <div class="bg-white rounded-2xl shadow-xl overflow-hidden group transition-all duration-500 hover:shadow-2xl">
+                            <div class="h-48 overflow-hidden">
+                                <img src="EXCELLENCE.jpg" alt="Excellence" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            </div>
+                            <div class="p-8">
+                                <h3 class="text-2xl font-bold mb-4 text-gray-900 playfair">Excellence</h3>
+                                <p class="text-gray-600 mb-6 subtitle-regular">Nous visons l'excellence dans tout ce que nous entreprenons, en nous engageant à fournir des services de la plus haute qualité et à dépasser les attentes de nos clients.</p>
+                                <div class="w-12 h-1 bg-[#D4AF37] mb-4"></div>
+                            </div>
+                        </div>
+
+                        <!-- Valeur 5 - Fierté Culturelle -->
+                        <div class="bg-white rounded-2xl shadow-xl overflow-hidden group transition-all duration-500 hover:shadow-2xl">
+                            <div class="h-48 overflow-hidden">
+                                <img src="FIERTE CULTURELLE.jpg" alt="Fierté Culturelle" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            </div>
+                            <div class="p-8">
+                                <h3 class="text-2xl font-bold mb-4 text-gray-900 playfair">Fierté Culturelle</h3>
+                                <p class="text-gray-600 mb-6 subtitle-regular">Nous célébrons et mettons en valeur la richesse culturelle congolaise à travers nos créations, en intégrant des éléments authentiques qui reflètent notre héritage et notre identité unique.</p>
+                                <div class="w-12 h-1 bg-[#D4AF37] mb-4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Espace entre les sections -->
+            <div class="h-16 bg-gray-50 w-full"></div>
+            
+            <!-- Nos Services -->
+            <section id="services" class="py-16 bg-white w-full">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4 playfair">Nos Services</h2>
+                <p class="text-gray-700 mt-4 max-w-3xl mx-auto subtitle-regular">Nos solutions de publicité aérienne permettent aux entreprises congolaises d'accéder à une technologie de pointe encore rare en Afrique centrale. Les drones LED offrent un nouveau format d'impact visuel premium.</p>
+                <div class="w-20 h-1 bg-[#D4AF37] mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1: Publicité aérienne (Drone Advertising) -->
+                <div class="relative rounded-2xl overflow-hidden group h-96">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('PUBLICITE_AERIENNE.jpg');"></div>
+                    <div class="absolute inset-0 bg-black/10 transition-all duration-300"></div>
+                    <div class="relative h-full flex flex-col justify-between p-8 text-white">
+                        <div class="glass-card p-6 rounded-xl">
+                            <h3 class="text-xl font-semibold mb-4 playfair">Publicité aérienne</h3>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-[#D4AF37] mt-1 mr-2"></i>
+                                    <span>Drones publicitaires avec écrans LED</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-[#D4AF37] mt-1 mr-2"></i>
+                                    <span>Formations 3D et animations lumineuses</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-[#D4AF37] mt-1 mr-2"></i>
+                                    <span>Publicité nocturne à haute visibilité</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="publicite-aerienne.html" class="inline-flex items-center text-white group-hover:text-[#D4AF37] transition-colors duration-300">
+                            En savoir plus
+                            <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2: Show drones & événementiel -->
+                <div class="relative rounded-2xl overflow-hidden group h-96">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('show-drones-evenementiels.jpg');"></div>
+                    <div class="absolute inset-0 bg-black/10 transition-all duration-300"></div>
+                    <div class="relative h-full flex flex-col justify-between p-8 text-white">
+                        <div class="glass-card p-6 rounded-xl">
+                            <h3 class="text-xl font-semibold mb-4 playfair">Show drones & événementiel</h3>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-[#D4AF37] mt-1 mr-2"></i>
+                                    <span>Shows de drones synchronisés</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-[#D4AF37] mt-1 mr-2"></i>
+                                    <span>Écrans LED volants pour festivals</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-[#D4AF37] mt-1 mr-2"></i>
+                                    <span>Mapping vidéo sur structures</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="show-drones-evenementiel.html" class="inline-flex items-center text-white group-hover:text-[#D4AF37] transition-colors duration-300">
+                            En savoir plus
+                            <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3: Hologrammes 3D Aériens -->
+                <div class="relative rounded-2xl overflow-hidden group h-96">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('HOLOGRAME.jpg');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <div class="relative h-full flex flex-col justify-between p-8 text-white">
+                        <div class="glass-card p-6 rounded-xl">
+                            <h3 class="text-2xl font-bold mb-2">Hologrammes 3D Aériens</h3>
+                            <!-- <p class="text-gray-200 mb-4">Donnez une dimension futuriste à vos événements avec des hologrammes réalistes, visibles en plein air ou en intérieur.</p> -->
+                           <ul class="space-y-2 text-sm">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-[#D4AF37] mt-1 mr-2"></i>
+                                    <span>3D</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-[#D4AF37] mt-1 mr-2"></i>
+                                    <span>Holographie</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-[#D4AF37] mt-1 mr-2"></i>
+                                    <span>Événements</span>
+                                </li>
+                            </ul>
+                            <!-- <a href="solutions-hologrammes.html" class="inline-flex items-center text-[#D4AF37] font-medium group-hover:underline">
+                                En savoir plus
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </a> -->
+                        </div>
+                         <!-- <a href="solutions-hologrammes.html" class="inline-flex items-center text-[#D4AF37] font-medium group-hover:underline">
+                                En savoir plus
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </a> -->
+                        <a href="solutions-hologrammes.html" class="inline-flex items-center text-white group-hover:text-[#D4AF37] transition-colors duration-300">
+                            En savoir plus
+                            <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                        <!-- <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full text-xs font-medium">3D</span>
+                            <span class="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full text-xs font-medium">Holographie</span>
+                            <span class="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full text-xs font-medium">Événements</span>
+                        </div> -->
+                    </div>
+                </div>
+
+                <!-- Service 4: Création de contenu vidéo -->
+                <div class="relative rounded-2xl overflow-hidden group h-96">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('CREATION_VINSULE.PNG');"></div>
+                    <div class="absolute inset-0 bg-black/10 transition-all duration-300"></div>
+                    <div class="relative h-full flex flex-col justify-between p-8 text-white">
+                        <div class="glass-card p-6 rounded-xl">
+                            <h3 class="text-xl font-semibold mb-4 playfair">Création visuelle</h3>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-[#D4AF37] mt-1 mr-2"></i>
+                                    <span>Design de contenu LED sur mesure</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-[#D4AF37] mt-1 mr-2"></i>
+                                    <span>Animations 3D personnalisées</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-[#D4AF37] mt-1 mr-2"></i>
+                                    <span>Production vidéo immersive</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="creation-visuelle.html" class="inline-flex items-center text-white group-hover:text-[#D4AF37] transition-colors duration-300">
+                        En savoir plus
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4: Solutions technologiques personnalisées -->
+                <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-[#02101F]/10 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-cogs text-[#02101F] text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 subtitle-regular">Solutions technologiques personnalisées</h3>
+                    </div>
+                    <ul class="space-y-3 text-gray-600 mb-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-[#02101F] mt-1 mr-3 text-sm"></i>
+                            <span class="subtitle-regular">Développement de systèmes sur mesure</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-[#02101F] mt-1 mr-3 text-sm"></i>
+                            <span class="subtitle-regular">Intégration avec systèmes existants</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-[#02101F] mt-1 mr-3 text-sm"></i>
+                            <span class="subtitle-regular">Maintenance et support technique</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-[#02101F] mt-1 mr-3 text-sm"></i>
+                            <span class="subtitle-regular">Formation et transfert de compétences</span>
+                        </li>
+                    </ul>
+                    <a href="solutions-technologiques.html" class="text-[#D4AF37] font-medium hover:text-[#c19b2e] inline-flex items-center">
+                        En savoir plus
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Service 5: Solutions corporate -->
+                <div class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-[#D4AF37]/20 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-building text-[#D4AF37] text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 subtitle-regular">Solutions corporate</h3>
+                    </div>
+                    <ul class="space-y-3 text-gray-600 mb-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-[#D4AF37] mt-1 mr-3 text-sm"></i>
+                            <span class="subtitle-regular">Lancement de produit</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-[#D4AF37] mt-1 mr-3 text-sm"></i>
+                            <span class="subtitle-regular">Message institutionnel</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-[#D4AF37] mt-1 mr-3 text-sm"></i>
+                            <span class="subtitle-regular">Communication ministérielle</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-[#D4AF37] mt-1 mr-3 text-sm"></i>
+                            <span class="subtitle-regular">Branding de marque</span>
+                        </li>
+                    </ul>
+                    <a href="solutions-corporate.html" class="text-[#D4AF37] font-medium hover:text-[#c19b2e] inline-flex items-center">
+                        En savoir plus
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    
+
+    <!-- Newsletter -->
+    <section class="bg-gray-900 py-16 text-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-white mb-4 playfair">Restez connecté à l'innovation</h2>
+            <p class="text-gray-200 mb-8 subtitle-regular">Recevez nos dernières actualités sur la technologie aérienne et les projets NURUYA en RDC</p>
+            <form class="flex flex-col sm:flex-row gap-4">
+                <input type="email" placeholder="Votre email professionnel" class="flex-1 px-4 py-3 rounded-lg border border-gray-600 bg-gray-800 text-white focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]">
+                <button type="submit" class="bg-[#D4AF37] hover:bg-[#c19b2e] text-gray-900 px-6 py-3 rounded-lg font-medium transition duration-300">
+                    S'abonner
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Partenariats -->
+    <section id="partnerships" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4 playfair">Partenariats Stratégiques</h2>
+                <div class="w-20 h-1 bg-[#D4AF37] mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-3xl mx-auto subtitle-regular">Collaborons pour transformer l'avenir technologique du Congo</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-center">
+                <div>
+                    <form id="partner-form" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <input type="text" placeholder="Nom de l'organisation" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-[#D4AF37]">
+                            <input type="email" placeholder="Email professionnel" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-[#D4AF37]">
+                        </div>
+                        <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-[#D4AF37]">
+                            <option>Type de partenariat</option>
+                            <option>Financier</option>
+                            <option>Technologique</option>
+                            <option>Institutionnel</option>
+                            <option>Média</option>
+                            <option>Autre</option>
+                        </select>
+                        <textarea placeholder="Description de la collaboration souhaitée..." rows="4" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-[#D4AF37]"></textarea>
+                        <button type="submit" class="w-full bg-[#D4AF37] hover:bg-[#c19b2e] text-white py-3 rounded-lg font-medium transition duration-300">
+                            Soumettre la demande
+                        </button>
+                    </form>
+                </div>
+                <div>
+                    <img src="canada.PNG" alt="Collaboration NURUYA" class="rounded-lg shadow-lg w-full h-80 object-cover">
+                </div>
+                <!---
+                <div class="lg:col-span-2">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-8 text-center playfair">Pourquoi collaborer avec NURUYA ?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="text-center group hover:scale-105 transition-transform duration-300">
+                            <div class="bg-[#D4AF37]/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-chart-line text-[#D4AF37] text-2xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-900 mb-2">Impact Mesurable</h4>
+                            <p class="text-gray-500 text-sm max-w-[200px] mx-auto">Projets concrets avec indicateurs de performance clairs</p>
+                        </div>
+                        <div class="text-center group hover:scale-105 transition-transform duration-300">
+                            <div class="bg-[#D4AF37]/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-network-wired text-[#D4AF37] text-2xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-900 mb-2">Réseau Étendu</h4>
+                            <p class="text-gray-600 text-sm max-w-[200px] mx-auto">Accès à notre réseau de partenaires et bénéficiaires</p>
+                        </div>
+                        <div class="text-center group hover:scale-105 transition-transform duration-300">
+                            <div class="bg-[#D4AF37]/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-map-marked-alt text-[#D4AF37] text-2xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-900 mb-2">Expertise Locale</h4>
+                            <p class="text-gray-600 text-sm max-w-[200px] mx-auto">Connaissance approfondie du contexte congolais</p>
+                        </div>
+                        <div class="text-center group hover:scale-105 transition-transform duration-300">
+                            <div class="bg-[#D4AF37]/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-eye text-[#D4AF37] text-2xl"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-900 mb-2">Transparence</h4>
+                            <p class="text-gray-600 text-sm max-w-[200px] mx-auto">Reporting régulier et communication ouverte</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+-->
+            <!-- Section Investisseurs 
+            <div class="bg-[#D4AF37]/10 rounded-lg p-8 mt-8">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-info-circle text-[#D4AF37] text-xl mr-3"></i>
+                    <h3 class="text-lg font-semibold text-gray-900 subtitle-regular">Investisseurs & Bailleurs</h3>
+                </div>
+                <p class="text-gray-700 mb-4">Les formalités légales de l'entreprise sont en cours de finalisation. Les documents officiels seront communiqués dès validation administrative.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button class="bg-[#D4AF37] hover:bg-[#c19b2e] text-white px-6 py-2 rounded-lg font-medium transition duration-300">
+                        Télécharger le dossier de présentation
+                    </button>
+                    <button class="border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-white px-6 py-2 rounded-lg font-medium transition duration-300">
+                        Contacter l'équipe financière
+                    </button>
+                </div>
+            </div>
+        </div>-->
+    </section>
+
+    
+    <!-- Media Section -->
+    <section id="media" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4 playfair">Espace Média</h2>
+                <div class="w-20 h-1 bg-[#D4AF37] mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-3xl mx-auto subtitle-regular">Découvrez nos actualités, communiqués de presse et couverture médiatique</p>
+            </div>
+
+            <!-- Media Tabs -->
+            <div class="flex justify-center mb-8">
+                <div class="bg-white rounded-lg shadow-md p-1 inline-flex">
+                    <button class="px-6 py-2 rounded-md text-gray-700 hover:text-[#D4AF37] font-medium" onclick="showMediaTab('gallery')">Galerie</button>
+                    <button class="px-6 py-2 rounded-md bg-[#D4AF37] text-white font-medium" onclick="showMediaTab('press')">Communiqués</button>
+                    <button class="px-6 py-2 rounded-md text-gray-700 hover:text-[#D4AF37] font-medium" onclick="showMediaTab('testimonials')">Témoignages</button>
+                </div>
+            </div>
+
+            <!-- Galerie (visible par défaut) -->
+            <div id="gallery-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Vidéo 1 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="relative">
+                        <video class="w-full h-48 object-cover" controls poster="DRONE.jpg">
+                            <source src="NURUYA_VIDEO_1.mp4" type="video/mp4">
+                            Votre navigateur ne supporte pas les vidéos.
+                        </video>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2">Show de Drones NURUYA</h3>
+                        <p class="text-gray-600 text-sm mb-3">Spectacle aérien 3D avec 50 drones</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 text-sm">MP4 • 2:30</span>
+                            <button onclick="downloadVideo('NURUYA_VIDEO_1.mp4')" class="text-[#D4AF37] font-medium hover:text-[#c19b2e] inline-flex items-center text-sm">
+                                <i class="fas fa-download mr-2"></i>Télécharger
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vidéo 2 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="relative">
+                        <video class="w-full h-48 object-cover" controls poster="ECRANT LED.jpg">
+                            <source src="NURUYA_VIDEO_2.mp4" type="video/mp4">
+                            Votre navigateur ne supporte pas les vidéos.
+                        </video>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2">Écrans LED Géants</h3>
+                        <p class="text-gray-600 text-sm mb-3">Présentation des écrans 4K</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 text-sm">MP4 • 1:45</span>
+                            <button onclick="downloadVideo('NURUYA_VIDEO_2.mp4')" class="text-[#D4AF37] font-medium hover:text-[#c19b2e] inline-flex items-center text-sm">
+                                <i class="fas fa-download mr-2"></i>Télécharger
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Images existantes -->
+                <div class="relative group cursor-pointer bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="DRONE.jpg" alt="Drone show NURUYA" class="w-full h-48 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <i class="fas fa-search-plus text-white text-2xl"></i>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2">Formation Drones</h3>
+                        <p class="text-gray-600 text-sm">Vue aérienne spectaculaire</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Communiqués de presse (masqué par défaut) -->
+            <div id="press-content" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-[#D4AF37]/20 text-[#D4AF37] px-3 py-1 rounded-full text-sm">Communiqué</span>
+                            <span class="text-gray-500 text-sm">15 Nov 2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 subtitle-regular">Lancement du Show de Drones NURUYA</h3>
+                        <p class="text-gray-600 mb-4 subtitle-regular">NURUYA Congo présente son nouveau spectacle de drones 3D pour les événements corporatifs au Congo.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-500 text-sm">PDF • 2.3 MB</span>
+                            <button class="text-[#D4AF37] font-medium hover:text-[#c19b2e] inline-flex items-center">
+                                Télécharger
+                                <i class="fas fa-download ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-[#D4AF37]/20 text-[#D4AF37] px-3 py-1 rounded-full text-sm">Interview</span>
+                            <span class="text-gray-500 text-sm">10 Nov 2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 subtitle-regular">Nouveaux Écrans LED Géants</h3>
+                        <p class="text-gray-600 mb-4 subtitle-regular">NURUYA déploie des écrans LED 4K de dernière génération pour les événements grand public au Congo.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-500 text-sm">Radio • 15 min</span>
+                            <button class="text-[#D4AF37] font-medium hover:text-[#c19b2e] inline-flex items-center">
+                                Écouter
+                                <i class="fas fa-play ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Reportage</span>
+                            <span class="text-gray-500 text-sm">5 Nov 2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 subtitle-regular">Hackathon 2024 : Succès Remarquable</h3>
+                        <p class="text-gray-600 mb-4 subtitle-regular">Reportage exclusif sur notre compétition d'innovation avec 300 participants.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-500 text-sm">Vidéo • 8 min</span>
+                            <button class="text-[#D4AF37] font-medium hover:text-[#c19b2e] inline-flex items-center">
+                                Regarder
+                                <i class="fas fa-video ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie (masquée par défaut) -->
+            <div id="gallery-content" class="hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Vidéo 1 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <div class="relative">
+                            <video class="w-full h-48 object-cover" controls poster="DRONE.jpg">
+                                <source src="NURUYA_VIDEO_1.mp4" type="video/mp4">
+                                Votre navigateur ne supporte pas les vidéos.
+                            </video>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold mb-2">Show de Drones NURUYA</h3>
+                            <p class="text-gray-600 text-sm mb-3">Spectacle aérien 3D avec 50 drones</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-500 text-sm">MP4 • 2:30</span>
+                                <button onclick="downloadVideo('NURUYA_VIDEO_1.mp4')" class="text-[#D4AF37] font-medium hover:text-[#c19b2e] inline-flex items-center text-sm">
+                                    <i class="fas fa-download mr-2"></i>Télécharger
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vidéo 2 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <div class="relative">
+                            <video class="w-full h-48 object-cover" controls poster="ECRANT LED.jpg">
+                                <source src="NURUYA_VIDEO_2.mp4" type="video/mp4">
+                                Votre navigateur ne supporte pas les vidéos.
+                            </video>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold mb-2">Écrans LED Géants</h3>
+                            <p class="text-gray-600 text-sm mb-3">Présentation des écrans 4K</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-500 text-sm">MP4 • 1:45</span>
+                                <button onclick="downloadVideo('NURUYA_VIDEO_2.mp4')" class="text-[#D4AF37] font-medium hover:text-[#c19b2e] inline-flex items-center text-sm">
+                                    <i class="fas fa-download mr-2"></i>Télécharger
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Images existantes -->
+                    <div class="relative group cursor-pointer bg-white rounded-lg shadow-md overflow-hidden">
+                        <img src="DRONE.jpg" alt="Drone show NURUYA" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i class="fas fa-search-plus text-white text-2xl"></i>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold mb-2">Formation Drones</h3>
+                            <p class="text-gray-600 text-sm">Vue aérienne spectaculaire</p>
+                        </div>
+                    </div>
+                    <div class="relative group cursor-pointer bg-white rounded-lg shadow-md overflow-hidden">
+                        <img src="ECRANT LED.jpg" alt="Écrans LED" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i class="fas fa-search-plus text-white text-2xl"></i>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold mb-2">Technologie LED</h3>
+                            <p class="text-gray-600 text-sm">Écrans haute résolution</p>
+                        </div>
+                    </div>
+                    <div class="relative group cursor-pointer bg-white rounded-lg shadow-md overflow-hidden">
+                        <img src="COLLABORATION.jpg" alt="Équipe NURUYA" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i class="fas fa-search-plus text-white text-2xl"></i>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold mb-2">Équipe NURUYA</h3>
+                            <p class="text-gray-600 text-sm">Collaboration d'excellence</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Témoignages sociaux (masqué par défaut) -->
+            <div id="testimonials-content" class="hidden grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1559028006-448665bd7c7f?w=60&h=60&fit=crop" alt="Témoin" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <h4 class="font-semibold">Jean-Pierre M.</h4>
+                                <p class="text-gray-500 text-sm">@jeanpierrem_kin</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-3">"Incredible experience with NURUYA Congo! The Digital Academy transformed my career path. 🚀 #DigitalCongo #NURUYA"</p>
+                        <div class="flex items-center text-gray-500 text-sm">
+                            <i class="fas fa-heart mr-2"></i> 234
+                            <i class="fas fa-retweet ml-4 mr-2"></i> 45
+                            <i class="fas fa-comment ml-4 mr-2"></i> 12
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1559028006-448665bd7c7f?w=60&h=60&fit=crop" alt="Témoin" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <h4 class="font-semibold">Marie-Louise K.</h4>
+                                <p class="text-gray-500 text-sm">@mlouise_tech</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-3">"Femmes Leaders Tech program changed my life! Now I'm running my own tech startup. Thank you NURUYA! 💪 #WomenInTech #RDC"</p>
+                        <div class="flex items-center text-gray-500 text-sm">
+                            <i class="fas fa-heart mr-2"></i> 189
+                            <i class="fas fa-retweet ml-4 mr-2"></i> 34
+                            <i class="fas fa-comment ml-4 mr-2"></i> 8
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-16 bg-white w-full">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4 playfair">Blog NURUYA</h2>
+                <div class="w-20 h-1 bg-[#D4AF37] mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-3xl mx-auto subtitle-regular">Découvrez nos actualités, innovations et perspectives sur la technologie aérienne en RDC</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <img src="DRONE.jpg" alt="Show de drones" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-[#D4AF37]/20 text-[#D4AF37] px-3 py-1 rounded-full text-sm">Innovation</span>
+                            <span class="text-gray-500 text-sm">15 Nov 2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 subtitle-regular">Les Shows de Drones Révolutionnent les Événements au Congo</h3>
+                        <p class="text-gray-600 mb-4 subtitle-regular">Découvrez comment nos spectacles de drones 3D transforment les lancements de produits et festivals.</p>
+                        <a href="#" class="text-[#D4AF37] font-medium hover:text-[#c19b2e] inline-flex items-center">
+                            Lire la suite
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <img src="ECRANT LED.jpg" alt="Écrans LED" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-[#D4AF37]/20 text-[#D4AF37] px-3 py-1 rounded-full text-sm">Technologie</span>
+                            <span class="text-gray-500 text-sm">10 Nov 2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 subtitle-regular">Nouveaux Écrans LED 4K : L'Avenir de la Communication Visuelle</h3>
+                        <p class="text-gray-600 mb-4 subtitle-regular">Nos écrans LED de dernière génération offrent une qualité d'image exceptionnelle pour vos événements.</p>
+                        <a href="#" class="text-[#D4AF37] font-medium hover:text-[#c19b2e] inline-flex items-center">
+                            Lire la suite
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Article 3 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <img src="TAPIS LIMINEUX.jpg" alt="Tapis lumineux" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Tendance</span>
+                            <span class="text-gray-500 text-sm">5 Nov 2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 subtitle-regular">Les Tapis Lumineux : Innovation dans l'Événementiel</h3>
+                        <p class="text-gray-600 mb-4 subtitle-regular">Comment nos tapis LED interactifs créent des expériences immersives mémorables.</p>
+                        <a href="#" class="text-[#D4AF37] font-medium hover:text-[#c19b2e] inline-flex items-center">
+                            Lire la suite
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#" class="bg-[#D4AF37] hover:bg-[#c19b2e] text-white font-medium py-3 px-8 rounded-full inline-block transition duration-300">
+                    Voir tous les articles
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white w-full">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4 playfair">Contactez-nous</h2>
+                
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-xl font-semibold mb-6 subtitle-regular">Démarrons votre événement spectaculaire</h3>
+                    <p class="text-gray-600 mb-8">Contactez NURUYA CONGO pour des services de drones publicitaires, LED volants et solutions visuelles au Congo et au Canada.
+</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-[#D4AF37] mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-900 subtitle-regular">Localisation</h4>
+                                <p class="text-gray-600">Kinshasa. CD & Gatineau. CA
+</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-phone text-[#D4AF37] mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-900 subtitle-regular">Téléphone</h4>
+                                <p class="text-gray-600">+1 613 200 4184</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope text-[#D4AF37] mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-900 subtitle-regular">Email</h4>
+                                <p class="text-gray-600">mutangala.esther.nuruya@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-lightbulb text-[#D4AF37] mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-900 subtitle-regular">Slogan</h4>
+                                <p class="text-gray-600">
+                                    <!-- <strong>Les slogans de NURUYA CONGO :</strong> -->
+                                    <ul>
+                                        <li>La lumière de l'innovation</li>
+                                        <li>Mwanga wa Ubunifu</li>
+                                        <li>Pole ya Bobongisi</li>
+                                    </ul>
+</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <input type="text" placeholder="Nom complet" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-[#D4AF37]">
+                            <input type="email" placeholder="Email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-[#D4AF37]">
+                        </div>
+                        <input type="text" placeholder="Entreprise/Organisation" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-[#D4AF37]">
+                        <input type="tel" placeholder="Téléphone" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-[#D4AF37]">
+                        <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-[#D4AF37]">
+                            <option>Sujet de la demande</option>
+                            <option>Information générale</option>
+                            <option>Proposition commerciale</option>
+                            <option>Support technique</option>
+                            <option>Partenariat</option>
+                            <option>Autre</option>
+                        </select>
+                        <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-[#D4AF37]">
+                            <option>Choisir un pack</option>
+                            <option>Premium</option>
+                            <option>Standard</option>
+                            <option>Basic</option>
+                            <option>Sur mesure</option>
+                        </select>
+                        <textarea placeholder="Votre message..." rows="5" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-[#D4AF37]"></textarea>
+                        <button type="submit" class="w-full bg-[#D4AF37] hover:bg-[#c19b2e] text-white py-3 rounded-lg font-medium transition duration-300">
+                            Envoyer le message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 title-light">NURUYA</h3>
+                    <p class="text-gray-400">Innovation technologique et stratégie digitale au service du développement durable en RDC.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 subtitle-regular">Liens rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition duration-300">Accueil</a></li>
+                            <!-- Onglet Témoignages masqué pour le moment -->
+                            <!-- <a href="#testimonials" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-[#D4AF37] transition duration-300">Témoignages</a> -->
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition duration-300">À propos</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 subtitle-regular">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Stratégie & Gouvernance</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Communication & Image</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Innovation & Développement</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Impact & Inclusion</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 subtitle-regular">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Restez informé de nos actualités technologiques.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Votre email" class="flex-1 px-4 py-2 rounded-l-lg focus:outline-none text-gray-900">
+                        <button type="submit" class="bg-[#D4AF37] hover:bg-[#c19b2e] text-white px-4 py-2 rounded-r-lg transition duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2025 NURUYA Congo. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center px-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full transform transition-all mx-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold text-gray-900 title-light text-center">Espace Admin</h3>
+                    </div>
+                    <button onclick="toggleLoginModal()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#D4AF37]" placeholder="admin@nuruya.com">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Mot de passe</label>
+                        <input type="password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#D4AF37]" placeholder="••••••••">
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-2">
+                            <span class="text-sm text-gray-600">Se souvenir</span>
+                        </label>
+                        <a href="#" class="text-sm text-[#D4AF37] hover:text-[#c19b2e]">Mot de passe oublié?</a>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-[#D4AF37] hover:bg-[#c19b2e] text-white font-medium py-3 rounded-lg transition duration-300">
+                        Se connecter
+                    </button>
+                </form>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-gray-600">
+                        Accès réservé au personnel NURUYA
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Login Modal
+        function toggleLoginModal() {
+            const modal = document.getElementById('loginModal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+            } else {
+                modal.classList.add('hidden');
+                modal.style.display = 'none';
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                toggleLoginModal();
+            }
+        });
+
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuClose = document.getElementById('mobile-menu-close');
+            
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+            
+            if (mobileMenuClose && mobileMenu) {
+                mobileMenuClose.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    mobileMenu.classList.add('hidden');
+                });
+            }
+        });
+
+        // Project tabs functionality
+        function showProjectTab(tabName) {
+            // Hide all project sections
+            document.getElementById('current-projects').classList.add('hidden');
+            document.getElementById('completed-projects').classList.add('hidden');
+            document.getElementById('upcoming-projects').classList.add('hidden');
+            
+            // Show selected section
+            document.getElementById(tabName + '-projects').classList.remove('hidden');
+            
+            // Update button styles
+            const buttons = document.querySelectorAll('#projects button[onclick^="showProjectTab"]');
+            buttons.forEach(button => {
+                button.classList.remove('bg-cyan-600', 'text-white');
+                button.classList.add('text-gray-700', 'hover:bg-gray-100');
+            });
+            
+            // Highlight active button
+            event.target.classList.remove('text-gray-700', 'hover:bg-gray-100');
+            event.target.classList.add('bg-cyan-600', 'text-white');
+        }
+
+        // Media tabs functionality
+        function showMediaTab(tabName) {
+            // Hide all media sections
+            document.getElementById('press-content').classList.add('hidden');
+            document.getElementById('gallery-content').classList.add('hidden');
+            document.getElementById('testimonials-content').classList.add('hidden');
+            
+            // Show selected section
+            document.getElementById(tabName + '-content').classList.remove('hidden');
+            
+            // Update button styles
+            const buttons = document.querySelectorAll('#media button[onclick^="showMediaTab"]');
+            buttons.forEach(button => {
+                button.classList.remove('bg-[#D4AF37]', 'text-white');
+                button.classList.add('text-gray-700', 'hover:text-[#D4AF37]');
+            });
+            
+            // Highlight active button
+            event.target.classList.remove('text-gray-700', 'hover:text-[#D4AF37]');
+            event.target.classList.add('bg-[#D4AF37]', 'text-white');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submissions
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre demande! Nous vous contacterons dans les plus brefs délais.');
+            this.reset();
+        });
+
+        document.getElementById('partner-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre intérêt! Notre équipe commerciale vous contactera rapidement.');
+            this.reset();
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Connexion réussie! Redirection vers le tableau de bord...');
+            toggleLoginModal();
+            this.reset();
+        });
+    </script>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="hidden fixed bottom-8 right-8 bg-[#D4AF37] text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-[#c19b2e] transition duration-300">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Hero Slider Functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.style.opacity = i === index ? '1' : '0';
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('bg-[#D4AF37]', i === index);
+                dot.classList.toggle('bg-gray-400', i !== index);
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        // Auto-play slider
+        setInterval(nextSlide, 5000);
+        
+        // Dot navigation
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+        
+        // Shopping Cart
+        let cart = [];
+        let cartCount = 0;
+
+        function addToCart(productName, price) {
+            cart.push({ name: productName, price: price });
+            cartCount++;
+            updateCartDisplay();
+            showNotification(`${productName} added to cart!`);
+        }
+
+        function updateCartDisplay() {
+            const cartBadge = document.querySelector('.fa-shopping-cart').nextElementSibling;
+            if (cartBadge) {
+                cartBadge.textContent = cartCount;
+            }
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Back to Top Button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80; // Account for fixed header
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form Validation
+        function validateForm(formId) {
+            const form = document.getElementById(formId);
+            if (!form) return;
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                let isValid = true;
+                const requiredFields = form.querySelectorAll('[required]');
+                
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        isValid = false;
+                        field.classList.add('border-red-500');
+                        field.classList.remove('border-gray-300');
+                    } else {
+                        field.classList.remove('border-red-500');
+                        field.classList.add('border-gray-300');
+                    }
+                });
+
+                if (isValid) {
+                    showNotification('Form submitted successfully!');
+                    form.reset();
+                } else {
+                    showNotification('Please fill in all required fields.');
+                }
+            });
+        }
+
+        // Initialize form validation
+        validateForm('contact-form');
+        
+        // Newsletter Subscription
+        const newsletterForms = document.querySelectorAll('form');
+        newsletterForms.forEach(form => {
+            const emailInput = form.querySelector('input[type="email"]');
+            if (emailInput && form.querySelector('button[type="submit"]')) {
+                form.addEventListener('submit', function(e) {
+                    if (!form.id) { // Only for newsletter forms without ID
+                        e.preventDefault();
+                        const email = emailInput.value.trim();
+                        if (email && email.includes('@')) {
+                            showNotification('Successfully subscribed to newsletter!');
+                            emailInput.value = '';
+                        } else {
+                            showNotification('Please enter a valid email address.');
+                        }
+                    }
+                });
+            }
+        });
+
+        // Add to Cart functionality for product buttons
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Add to Cart')) {
+                button.addEventListener('click', function() {
+                    const productCard = this.closest('.bg-white');
+                    const productName = productCard.querySelector('h3').textContent;
+                    const priceText = productCard.querySelector('.text-pink-600').textContent;
+                    const price = parseFloat(priceText.replace('$', ''));
+                    
+                    addToCart(productName, price);
+                });
+            }
+        });
+
+        // Project Tabs Functionality
+        function showProjectTab(tabName) {
+            // Hide all project sections
+            document.getElementById('current-projects').classList.add('hidden');
+            document.getElementById('completed-projects').classList.add('hidden');
+            document.getElementById('upcoming-projects').classList.add('hidden');
+            
+            // Show selected section
+            document.getElementById(tabName + '-projects').classList.remove('hidden');
+            
+            // Update button styles
+            const buttons = document.querySelectorAll('#projects button[onclick^="showProjectTab"]');
+            buttons.forEach(button => {
+                button.classList.remove('bg-cyan-600', 'text-white');
+                button.classList.add('text-gray-700', 'hover:bg-gray-100');
+            });
+            
+            // Highlight active button
+            event.target.classList.remove('text-gray-700', 'hover:bg-gray-100');
+            event.target.classList.add('bg-cyan-600', 'text-white');
+        }
+
+        // Media Tabs Functionality
+        function showMediaTab(tabName) {
+            // Hide all media sections
+            document.getElementById('press-content').classList.add('hidden');
+            document.getElementById('gallery-content').classList.add('hidden');
+            document.getElementById('testimonials-content').classList.add('hidden');
+            
+            // Show selected section
+            document.getElementById(tabName + '-content').classList.remove('hidden');
+            
+            // Update button styles
+            const buttons = document.querySelectorAll('#media button[onclick^="showMediaTab"]');
+            buttons.forEach(button => {
+                button.classList.remove('bg-cyan-600', 'text-white');
+                button.classList.add('text-gray-700', 'hover:bg-gray-100');
+            });
+            
+            // Highlight active button
+            event.target.classList.remove('text-gray-700', 'hover:bg-gray-100');
+            event.target.classList.add('bg-cyan-600', 'text-white');
+        }
+
+        function downloadVideo(videoUrl) {
+            // Create a temporary link element for download
+            const link = document.createElement('a');
+            link.href = videoUrl;
+            link.download = videoUrl.split('/').pop(); // Get filename from URL
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show notification
+            showNotification('Téléchargement de la vidéo commencé...');
+        }
+
+        // Partner Form Validation
+        validateForm('partner-form');
+    </script>
+</body>
+</html>

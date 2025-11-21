@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicité Aérienne - NURUYA CONGO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+        .playfair { font-family: 'Playfair Display', serif; }
+        .subtitle-regular { font-family: 'Inter', sans-serif; font-weight: 400; }
+        .title-light { font-family: 'Inter', sans-serif; font-weight: 300; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <img src="LOGO_NURUYA.jpg" alt="NURUYA CONGO" class="h-10 w-auto">
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html#home" class="text-gray-700 hover:text-[#D4AF37]">Accueil</a>
+                    <a href="index.html#services" class="text-[#D4AF37] font-medium">Services</a>
+                    <a href="index.html#about" class="text-gray-700 hover:text-[#D4AF37]">À propos</a>
+                    <a href="index.html#contact" class="text-gray-700 hover:text-[#D4AF37]">Contact</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-700 hover:text-cyan-600 focus:outline-none">
+                    <i id="menu-icon" class="fas fa-bars text-2xl"></i>
+                    <i id="close-icon" class="fas fa-times text-2xl hidden"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <a href="index.html#home" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50 rounded-md">Accueil</a>
+                    <a href="index.html#services" class="block px-3 py-2 text-[#D4AF37] font-medium hover:bg-gray-50 rounded-md">Services</a>
+                    <a href="index.html#about" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50 rounded-md">À propos</a>
+                    <a href="index.html#contact" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50 rounded-md">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="pt-24 pb-16 bg-[#02101F] text-white">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-6 playfair">Publicité Aérienne</h1>
+                <p class="text-xl text-white max-w-3xl mx-auto opacity-90 subtitle-regular">
+                    Révolutionnez votre communication avec des drones lumineux qui transforment le ciel en un support publicitaire innovant et mémorable
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Details -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6 playfair">Idéal pour</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-university text-cyan-600 text-xl"></i>
+                            <span class="text-gray-700 subtitle-regular">Banques et institutions financières</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-broadcast-tower text-cyan-600 text-xl"></i>
+                            <span class="text-gray-700 subtitle-regular">Opérateurs télécoms</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-landmark text-cyan-600 text-xl"></i>
+                            <span class="text-gray-700 subtitle-regular">Campagnes politiques</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-microphone-alt text-cyan-600 text-xl"></i>
+                            <span class="text-gray-700 subtitle-regular">Artistes et célébrités</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-calendar-star text-cyan-600 text-xl"></i>
+                            <span class="text-gray-700 subtitle-regular">Événements spéciaux</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-shopping-cart text-cyan-600 text-xl"></i>
+                            <span class="text-gray-700 subtitle-regular">Produits de grande consommation (FMCG)</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-laptop-code text-cyan-600 text-xl"></i>
+                            <span class="text-gray-700 subtitle-regular">Entreprises technologiques</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <img src="publicite_detail.jpg" alt="Publicité aérienne par drone" class="rounded-lg shadow-xl w-full h-auto">
+                </div>
+            </div>
+
+            <!-- Technologies -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center playfair">Nos Technologies</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                        <div class="h-48 overflow-hidden">
+                            <img src="CONGO_SHOW_DRONE.png" alt="Drones lumineux" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Drones lumineux</h3>
+                            <p class="text-gray-600">Flottes de drones équipés de LED haute luminosité pour créer des formations spectaculaires dans le ciel</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                        <div class="h-48 overflow-hidden">
+                            <img src="tapi_led.jpg" alt="Tapis LED" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Tapis LED</h3>
+                            <p class="text-gray-600">Surfaces lumineuses volantes pour afficher des messages publicitaires avec une résolution exceptionnelle</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                        <div class="h-48 overflow-hidden">
+                            <img src="ecrant_volant.jpg" alt="Écrans volants" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Écrans volants</h3>
+                            <p class="text-gray-600">Grands écrans LED flottants pour une visibilité maximale lors d'événements en plein air</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                        <div class="h-48 overflow-hidden">
+                            <img src="publicite_detail.jpg" alt="Messages commerciaux" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Messages commerciaux</h3>
+                            <p class="text-gray-600">Personnalisation de messages publicitaires volants pour une communication directe avec votre audience</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                        <div class="h-48 overflow-hidden">
+                            <img src="show-drones-evenementiels.jpg" alt="Mapping lumineux" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Mapping lumineux</h3>
+                            <p class="text-gray-600">Projection dynamique sur des structures architecturales avec synchronisation parfaite</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avantages -->
+            <div class="bg-gray-50 rounded-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center playfair">Avantages Clés</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex items-start space-x-4">
+                        <i class="fas fa-eye text-[#D4AF37] text-xl mt-1"></i>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Visibilité exceptionnelle</h3>
+                            <p class="text-gray-600 subtitle-regular">Attendez l'attention de milliers de personnes avec des spectacles aériens inoubliables</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <i class="fas fa-rocket text-cyan-600 text-xl mt-1"></i>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Innovation technologique</h3>
+                            <p class="text-gray-600 subtitle-regular">Positionnez votre marque comme leader grâce à une technologie de pointe</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <i class="fas fa-users text-cyan-600 text-xl mt-1"></i>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Impact viral</h3>
+                            <p class="text-gray-600 subtitle-regular">Générez un bouche-à-oreille massif sur les réseaux sociaux</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <i class="fas fa-chart-line text-cyan-600 text-xl mt-1"></i>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 mb-2">ROI mesurable</h3>
+                            <p class="text-gray-600 subtitle-regular">Suivez l'engagement et l'impact de vos campagnes en temps réel</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-[#02101F]">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-white mb-4 playfair">Prêt à révolutionner votre communication ?</h2>
+            <p class="text-xl text-cyan-100 mb-8 subtitle-regular">Contactez-nous pour une démonstration personnalisée</p>
+            <a  href="index.html#contact" class="bg-white text-[#D4AF37] font-medium py-3 px-8 rounded-lg inline-block hover:bg-gray-100 transition duration-300">
+                Demander une démo
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8 text-center">
+            <p>&copy; 2024 NURUYA CONGO. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+            
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                const mobileMenu = document.getElementById('mobile-menu');
+                const menuIcon = document.getElementById('menu-icon');
+                const closeIcon = document.getElementById('close-icon');
+                
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

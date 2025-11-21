@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Drones & Événementiel - NURUYA CONGO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+        .playfair { font-family: 'Playfair Display', serif; }
+        .subtitle-regular { font-family: 'Inter', sans-serif; font-weight: 400; }
+        .title-light { font-family: 'Inter', sans-serif; font-weight: 300; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <img src="LOGO_NURUYA.jpg" alt="NURUYA CONGO" class="h-10 w-auto">
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html#home" class="text-gray-700 hover:text-[#D4AF37]">Accueil</a>
+                    <a href="index.html#services" class="text-[#D4AF37] font-medium">Services</a>
+                    <a href="index.html#about" class="text-gray-700 hover:text-[#D4AF37]">À propos</a>
+                    <a href="index.html#contact" class="text-gray-700 hover:text-[#D4AF37]">Contact</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-700 hover:text-cyan-600 focus:outline-none">
+                    <i id="menu-icon" class="fas fa-bars text-2xl"></i>
+                    <i id="close-icon" class="fas fa-times text-2xl hidden"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <a href="index.html#home" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50 rounded-md">Accueil</a>
+                    <a href="index.html#services" class="block px-3 py-2 text-[#D4AF37] font-medium hover:bg-gray-50 rounded-md">Services</a>
+                    <a href="index.html#about" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50 rounded-md">À propos</a>
+                    <a href="index.html#contact" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50 rounded-md">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="pt-24 pb-16 bg-[#02101F] text-white">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-6 playfair">Show de Drones Événementiel</h1>
+                <p class="text-xl text-white max-w-3xl mx-auto opacity-90 subtitle-regular">
+                    Créez des moments magiques avec des chorégraphies de drones synchronisées qui illuminent vos événements et captivent votre audience
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Details -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <!-- Types d'événements -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center playfair">Événements Parfaits</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Concert & Tournées -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                        <div class="h-48 overflow-hidden">
+                            <img src="CONERT & TOURNET.jpg" alt="Concerts & Tournées" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Concerts & Tournées</h3>
+                            <p class="text-gray-600">Spectacles aériens synchronisés avec la musique pour des concerts inoubliables</p>
+                        </div>
+                    </div>
+
+                    <!-- Foire & Salons -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                        <div class="h-48 overflow-hidden">
+                            <img src="FOIRES & SALON.jpg" alt="Foire & Salons" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Foire & Salons</h3>
+                            <p class="text-gray-600">Animations spectaculaires pour attirer les visiteurs sur vos stands</p>
+                        </div>
+                    </div>
+
+                    <!-- Événements Gouvernementaux -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                        <div class="h-48 overflow-hidden">
+                            <img src="EVENEMENT_GOUVERVEMENTAUX.jpg" alt="Événements Gouvernementaux" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Événements Gouvernementaux</h3>
+                            <p class="text-gray-600">Célébrations nationales et cérémonies officielles avec technologie de pointe</p>
+                        </div>
+                    </div>
+
+                    <!-- Stades & Sports -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                        <div class="h-48 overflow-hidden">
+                            <img src="stade & sport.jpg" alt="Stades & Sports" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Stades & Sports</h3>
+                            <p class="text-gray-600">Shows spectaculaires pour les événements sportifs et les célébrations de victoire</p>
+                        </div>
+                    </div>
+
+                    <!-- Lancements de Produits -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                        <div class="h-48 overflow-hidden">
+                            <img src="show-drones-evenementiels.jpg" alt="Lancements de Produits" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Lancements de Produits</h3>
+                            <p class="text-gray-600">Effets wow garantis pour présenter vos nouveautés avec panache</p>
+                        </div>
+                    </div>
+
+                    <!-- Galas & Remises de Prix -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                        <div class="h-48 overflow-hidden">
+                            <img src="REMISE_DE_PRIX.jpg" alt="Galas & Remises de Prix" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Galas & Remises de Prix</h3>
+                            <p class="text-gray-600">Ambiance prestigieuse avec chorégraphies élégantes et sophistiquées</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chorégraphies -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center playfair">Chorégraphies Lumineuses</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-sync-alt text-amber-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 mb-2 subtitle-regular">Synchronisation Parfaite</h3>
+                                    <p class="text-gray-600 subtitle-regular">Nos drones dansent en parfaite harmonie avec la musique et les effets spéciaux</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-shapes text-purple-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 mb-2 subtitle-regular">Formations 3D Dynamiques</h3>
+                                    <p class="text-gray-600 subtitle-regular">Création de logos, textes et formes complexes en plein vol</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-palette text-cyan-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 mb-2 subtitle-regular">Personnalisation Totale</h3>
+                                    <p class="text-gray-600 subtitle-regular">Chorégraphies adaptées à votre marque et votre événement</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-users text-green-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 mb-2 subtitle-regular">Expérience Immersive</h3>
+                                    <p class="text-gray-600 subtitle-regular">Votre public vit un moment magique inoubliable</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="CHOREGRAPHIE_LUMINAIRE.jpg" alt="Show de drones synchronisés" class="rounded-lg shadow-xl w-full h-auto">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Processus -->
+            <div class="bg-gray-50 rounded-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center playfair">Notre Processus</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-[#D4AF37] rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+                            1
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2 subtitle-regular">Consultation</h3>
+                        <p class="text-gray-600 subtitle-regular text-sm">Analyse de vos besoins et objectifs événementiels</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-[#D4AF37] rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+                            2
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2 subtitle-regular">Création</h3>
+                        <p class="text-gray-600 subtitle-regular text-sm">Conception de chorégraphies personnalisées</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-[#D4AF37] rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+                            3
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2 subtitle-regular">Préparation</h3>
+                        <p class="text-gray-600 subtitle-regular text-sm">Tests et synchronisation avec votre événement</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-[#D4AF37] rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+                            4
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2 subtitle-regular">Spectacle</h3>
+                        <p class="text-gray-600 subtitle-regular text-sm">Exécution parfaite du show de drones</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-[#D4AF37]">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-white mb-4 playfair">Prêt à illuminer votre événement ?</h2>
+            <p class="text-xl text-amber-100 mb-8 subtitle-regular">Contactez-nous pour créer un spectacle inoubliable</p>
+            <a href="index.html#contact" class="bg-white text-amber-600 font-medium py-3 px-8 rounded-lg inline-block hover:bg-gray-100 transition duration-300">
+                Réserver votre show
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8 text-center">
+            <p>&copy; 2024 NURUYA CONGO. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+            
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                const mobileMenu = document.getElementById('mobile-menu');
+                const menuIcon = document.getElementById('menu-icon');
+                const closeIcon = document.getElementById('close-icon');
+                
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions Technologiques Personnalisées - NURUYA CONGO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+        .playfair { font-family: 'Playfair Display', serif; }
+        .subtitle-regular { font-family: 'Inter', sans-serif; font-weight: 400; }
+        .title-light { font-family: 'Inter', sans-serif; font-weight: 300; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <img src="LOGO_NURUYA.jpg" alt="NURUYA CONGO" class="h-10 w-auto">
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html#home" class="text-gray-700 hover:text-[#D4AF37]">Accueil</a>
+                    <a href="index.html#services" class="text-[#D4AF37] font-medium">Services</a>
+                    <a href="index.html#about" class="text-gray-700 hover:text-[#D4AF37]">À propos</a>
+                    <a href="index.html#contact" class="text-gray-700 hover:text-[#D4AF37]">Contact</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-700 hover:text-cyan-600 focus:outline-none">
+                    <i id="menu-icon" class="fas fa-bars text-2xl"></i>
+                    <i id="close-icon" class="fas fa-times text-2xl hidden"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <a href="index.html#home" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50 rounded-md">Accueil</a>
+                    <a href="index.html#services" class="block px-3 py-2 text-[#D4AF37] font-medium hover:bg-gray-50 rounded-md">Services</a>
+                    <a href="index.html#about" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50 rounded-md">À propos</a>
+                    <a href="index.html#contact" class="block px-3 py-2 text-gray-700 hover:text-[#D4AF37] hover:bg-gray-50 rounded-md">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="pt-24 pb-16 bg-[#02101F] text-white">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-6 playfair">Solutions Technologiques Personnalisées</h1>
+                <p class="text-xl text-white max-w-3xl mx-auto opacity-90 subtitle-regular">
+                    Développons ensemble des solutions technologiques sur mesure qui transforment vos idées en réalité innovante
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Details -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+            <!-- Solutions principales -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center playfair">Nos Solutions Technologiques</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Développement sur mesure -->
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-code text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 subtitle-regular">Développement de Systèmes sur Mesure</h3>
+                        </div>
+                        <p class="text-gray-700 mb-6 subtitle-regular">
+                            Création de solutions logicielles adaptées à vos besoins spécifiques :
+                        </p>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-arrow-right text-[#D4AF37] ml-2"></i>
+                                <span class="subtitle-regular">Applications de contrôle de flotte de drones</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrow-right text-[#D4AF37] ml-2"></i>
+                                <span class="subtitle-regular">Plateformes de gestion de contenu LED</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrow-right text-[#D4AF37] ml-2"></i>
+                                <span class="subtitle-regular">Systèmes de synchronisation temps réel</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrow-right text-[#D4AF37] ml-2"></i>
+                                <span class="subtitle-regular">Interfaces de pilotage intuitives</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Intégration -->
+                    <div class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-lg p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-teal-600 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-plug text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 subtitle-regular">Intégration avec Systèmes Existants</h3>
+                        </div>
+                        <p class="text-gray-700 mb-6 subtitle-regular">
+                            Connexion transparente avec votre infrastructure technologique :
+                        </p>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-teal-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">API personnalisées pour connectivité</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-teal-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Intégration CRM et ERP</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-teal-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Connexion avec systèmes de gestion événementielle</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-teal-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Bridge avec plateformes marketing</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Maintenance -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-green-50 rounded-lg p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-tools text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 subtitle-regular">Maintenance et Support Technique</h3>
+                        </div>
+                        <p class="text-gray-700 mb-6 subtitle-regular">
+                            Support continu pour garantir la performance de vos systèmes :
+                        </p>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-emerald-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Monitoring 24/7 des systèmes critiques</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-emerald-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Mises à jour automatiques et sécurité</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-emerald-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Intervention rapide sur incidents</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-emerald-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Optimisation continue des performances</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Formation -->
+                    <div class="bg-gradient-to-br from-cyan-50 to-blue-50 rounded-lg p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-cyan-600 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 subtitle-regular">Formation et Transfert de Compétences</h3>
+                        </div>
+                        <p class="text-gray-700 mb-6 subtitle-regular">
+                            Montée en compétence de vos équipes pour une autonomie complète :
+                        </p>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-cyan-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Formation pilote de drones certifiée</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-cyan-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Ateliers de création de contenu LED</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-cyan-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Programmes de transfert technologique</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-cyan-600 mt-1 mr-3 text-sm"></i>
+                                <span class="subtitle-regular">Accompagnement post-formation</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technologies -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center playfair">Notre Stack Technologique</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-microchip text-blue-600 text-2xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2 subtitle-regular">IoT & Drones</h3>
+                        <p class="text-gray-600 subtitle-regular text-sm">Arduino, Raspberry Pi, PX4, ArduPilot</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md text-center">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-server text-green-600 text-2xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2 subtitle-regular">Backend</h3>
+                        <p class="text-gray-600 subtitle-regular text-sm">Node.js, Python, Go, Docker</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md text-center">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-mobile-alt text-purple-600 text-2xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2 subtitle-regular">Frontend</h3>
+                        <p class="text-gray-600 subtitle-regular text-sm">React, Vue.js, WebGL, Three.js</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-md text-center">
+                        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-database text-amber-600 text-2xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2 subtitle-regular">Data</h3>
+                        <p class="text-gray-600 subtitle-regular text-sm">PostgreSQL, Redis, MongoDB, InfluxDB</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Processus -->
+            <div class="bg-gray-50 rounded-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center playfair">Notre Méthodologie Agile</h2>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+                            1
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2 subtitle-regular">Découverte</h3>
+                        <p class="text-gray-600 subtitle-regular text-sm">Analyse des besoins et cadrage</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+                            2
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2 subtitle-regular">Design</h3>
+                        <p class="text-gray-600 subtitle-regular text-sm">Architecture et prototypage</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+                            3
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2 subtitle-regular">Développement</h3>
+                        <p class="text-gray-600 subtitle-regular text-sm">Sprints itératifs et tests</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+                            4
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2 subtitle-regular">Déploiement</h3>
+                        <p class="text-gray-600 subtitle-regular text-sm">Mise en production progressive</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+                            5
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2 subtitle-regular">Support</h3>
+                        <p class="text-gray-600 subtitle-regular text-sm">Maintenance et évolutions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-[#D4AF37]">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-white mb-4 playfair">Prêt à développer votre solution sur mesure ?</h2>
+            <p class="text-xl text-green-100 mb-8 subtitle-regular">Parlons de votre projet technologique</p>
+            <a href="index.html#contact" class="bg-white text-[#D4AF37] font-medium py-3 px-8 rounded-lg hover:bg-gray-100 transition duration-300">
+                Consulter nos experts
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8 text-center">
+            <p>&copy; 2024 NURUYA CONGO. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+            
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                const mobileMenu = document.getElementById('mobile-menu');
+                const menuIcon = document.getElementById('menu-icon');
+                const closeIcon = document.getElementById('close-icon');
+                
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
